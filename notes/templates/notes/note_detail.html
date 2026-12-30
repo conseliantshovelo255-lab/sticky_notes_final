@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block title %}Sticky Notes - {{ note.title }}{% endblock title %}
+
+{% block content %}
+  <article class="note single">
+    <h2>{{ note.title }}</h2>
+    {{ note.content|linebreaks }}
+    {% if note.author %}<p class="meta">By {{ note.author }}</p>{% endif %}
+    <p class="meta">Created: {{ note.created_at }}</p>
+    <p class="meta">Last updated: {{ note.updated_at }}</p>
+    <p class="actions">
+      <a href="{% url 'note_update' pk=note.pk %}">Edit</a>
+      <a href="{% url 'note_delete' pk=note.pk %}">Delete</a>
+      <a href="{% url 'note_list' %}">Back to all notes</a>
+    </p>
+  </article>
+{% endblock content %}

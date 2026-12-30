@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}Sticky Notes - {{ page_title }}{% endblock title %}
+
+{% block content %}
+  <div class="toolbar">
+    <h2>{{ page_title }}</h2>
+    <a class="button" href="{% url 'note_create' %}">Add note</a>
+  </div>
+  <ul class="board">
+    {% for note in notes %}
+      <li class="note">
+        <h3><a href="{% url 'note_detail' pk=note.pk %}">{{ note.title }}</a></h3>
+        <p>{{ note.content|truncatewords:25 }}</p>
+        {% if note.author %}<p class="meta">By {{ note.author }}</p>{% endif %}
+        <p class="actions">
+          <a href="{% url 'note_update' pk=note.pk %}">Edit</a>
+          <a href="{% url 'note_delete' pk=note.pk %}">Delete</a>
+        </p>
+      </li>
+    {% empty %}
+      <li class="empty">No notes yet. Add your first one.</li>
+    {% endfor %}
+  </ul>
+{% endblock content %}

@@ -1,0 +1,110 @@
+/* notes/static/notes/styles.css */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: Arial, sans-serif;
+  background-color: #f4f1ea;
+  color: #2b2b2b;
+}
+
+header,
+footer {
+  background-color: #333;
+  color: white;
+  padding: 10px 20px;
+  text-align: center;
+}
+
+header a {
+  color: white;
+  text-decoration: none;
+  margin: 0 8px;
+}
+
+main {
+  flex: 1;
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.board {
+  list-style-type: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.note {
+  background-color: #fff3a3;
+  padding: 16px;
+  border-radius: 4px;
+  box-shadow: 2px 4px 10px rgba(0, 0, 0, 0.15);
+  overflow-wrap: anywhere;
+}
+
+.board .note:nth-child(3n + 2) {
+  background-color: #ffd1dc;
+}
+
+.board .note:nth-child(3n) {
+  background-color: #cdeac0;
+}
+
+.note h3 {
+  margin-top: 0;
+}
+
+.single {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.meta {
+  font-size: 0.85rem;
+  color: #555;
+}
+
+.actions a {
+  margin-right: 12px;
+}
+
+input[type="text"],
+textarea,
+select {
+  width: 100%;
+  padding: 8px;
+  font: inherit;
+}
+
+.button {
+  display: inline-block;
+  background-color: #333;
+  color: white;
+  border: 0;
+  border-radius: 4px;
+  padding: 8px 16px;
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  margin-right: 8px;
+}
+
+.button.danger {
+  background-color: #a32121;
+}
